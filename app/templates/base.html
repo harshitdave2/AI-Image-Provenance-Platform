@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Provenance Platform{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Cryptographic provenance and watermarking for AI-generated images.{% endblock %}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+
+{# ── Flash messages (converted to toasts by JS) ─────────────────────────── #}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        {% for category, message in messages %}
+          toast.show({{ message | tojson }}, {{ category | tojson }});
+        {% endfor %}
+      });
+    </script>
+  {% endif %}
+{% endwith %}
+
+<div class="app-shell">
+  {# ── Sidebar ──────────────────────────────────────────────────────────── #}
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1z"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand">
+        ProvenanceAI
+        <small>Authenticity Platform</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <a class="nav-link" href="{{ url_for('views.dashboard') }}" data-path="/dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <div class="nav-section-label">Certify</div>
+
+      <a class="nav-link" href="{{ url_for('views.upload_page') }}" data-path="/upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Upload Image
+      </a>
+
+      <a class="nav-link" href="{{ url_for('views.generate_page') }}" data-path="/generate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        Generate Image
+      </a>
+
+      <div class="nav-section-label">Verify</div>
+
+      <a class="nav-link" href="{{ url_for('views.verify_page') }}" data-path="/verify">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Verify Image
+      </a>
+
+      <a class="nav-link" href="{{ url_for('views.history_page') }}" data-path="/history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="12 8 12 12 14 14"/>
+          <path d="M3.05 11a9 9 0 1 0 .5-4.5"/>
+          <polyline points="3 3 3 9 9 9"/>
+        </svg>
+        History
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      {% if user %}
+      <a class="user-chip" href="{{ url_for('auth.logout') }}" title="Click to log out">
+        <div class="user-avatar">
+          {% if user.avatar_url %}
+            <img src="{{ user.avatar_url }}" alt="{{ user.display_name }}">
+          {% else %}
+            {{ (user.display_name or user.email or '?')[:2].upper() }}
+          {% endif %}
+        </div>
+        <div class="user-info">
+          <div class="user-name">{{ user.display_name or user.email }}</div>
+          <div class="user-email">{{ user.provider | capitalize }} · Sign out</div>
+        </div>
+      </a>
+      {% endif %}
+    </div>
+  </aside>
+
+  {# ── Main Content ─────────────────────────────────────────────────────── #}
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,35 @@
+# AI Provenance Platform — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+Flask>=3.0.0
+
+# ── Cryptography (RSA signing, verification) ──────────────────────────────────
+cryptography>=42.0.0
+
+# ── Image Processing ──────────────────────────────────────────────────────────
+# Use headless variant (no GUI) — works on servers without display
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# ── Configuration ─────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── QR Code Generation (optional, for verification badges) ───────────────────
+qrcode[pil]>=7.4
+
+# ── Google OAuth 2.0 (optional, required for Google login) ───────────────────
+# Comment out if you only want email/password auth
+authlib>=1.3.0
+requests>=2.31.0
+
+# ── AI Image Generation backends (all optional) ───────────────────────────────
+# Uncomment the backend(s) you plan to use:
+# openai>=1.30.0           # For DALL-E 3
+# replicate>=0.25.0        # For Stable Diffusion via Replicate
+
+# ── Development utilities ─────────────────────────────────────────────────────
+# These are not required in production but useful during development:
+# pytest>=8.0.0
+# pytest-flask>=1.3.0

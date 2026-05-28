@@ -1,0 +1,20 @@
+{
+  "uuid": "0da5312f-1586-4ac2-a9d1-2bb0929873a4",
+  "version": "1.0",
+  "creator": "Harshit Dave",
+  "timestamp": "2026-05-28T11:03:45.580674+00:00",
+  "image_hash": "sha256:1a47191a22c7b6c2d9ddc7bc6af460aa840716f44ceb9ab398c9f4f5d3a258a3",
+  "prompt_hash": null,
+  "image_name": "certified_dd81f275-145c-47a1-8f13-a62ebdec3052.png",
+  "metadata": {
+    "source": "upload",
+    "original_filename": "certified_certified_c7519aba-edae-46ff-babd-0fe303ff0a8e.png",
+    "watermark_delta": 25.0,
+    "watermark_redundancy": 3,
+    "embed_row": 3,
+    "embed_col": 4,
+    "wm_version": "1.0"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo9nDesbGsbfTK72x7O0P\n/5/80G2/v1iUJJYBiEuxxV1xeYN1GW0jaqo1QEruXSCSQ6dlxK34pW1UuCSDS7c6\nsW0lCokKgu3XDmSyu1MymeKPX99Wab50XtbI/X9YDOgr/ucU1oDSPKVjgK++0+3u\nzMfAD+FVyVcfMzKRsytJMkN3cTX3cZgN7StB3hvTw5rnENksiuZZ7jeD0qobUGeu\nnccYM5j+6tyLbl1LQzd1CmwW0GN0FJi/x0eLNtsF4ZBVUi5T/F3xyDoFXXcz6vnn\nXlXoGYPVV3xR0mRezwHjG4R5RHD4IDIQiZ4ZxNxdbEQPu0UgfPMv7I2hKM1tji4g\nUwIDAQAB\n-----END PUBLIC KEY-----\n",
+  "signature": "bhIuYoG8rQJHZYYLkFkgLb+71M6MKLyr3KSgXBWALAO/mvzj8mS2rd+v6u3hsFx12L05ALpNnKhFCZpV2ZrwT4JvsYRm9EtD36hAlbeHa/fdDaKYcgji6ocf+fgbX1AS3b7yCh7ekBgn5VbQXwZsaW1YJlVWIdELLsL3AIVQNtTDFxG1+Zeb5SVyU3HUcwc+ggXwNw9MqzW6qD/KAOg+e59ApHmU4ImWLMRTO3Er5hsA6PjgRMjH9iNycrPvVRJUDEocRwpRk1nhIZjL/Mw0Lh5CR2v5ZxpbVRzNMgvhrzbj18nsGSm/zPNJcgKZngc57Z2yviy42zeBkZqJ6lfQlA=="
+}

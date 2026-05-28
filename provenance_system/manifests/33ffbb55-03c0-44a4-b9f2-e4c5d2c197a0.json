@@ -1,0 +1,20 @@
+{
+  "uuid": "33ffbb55-03c0-44a4-b9f2-e4c5d2c197a0",
+  "version": "1.0",
+  "creator": "IntegTest",
+  "timestamp": "2026-05-28T10:56:43.394453+00:00",
+  "image_hash": "sha256:696e3436a3494cd5ac293b047399c3e8707e14c895f747369c37d2d0d9ca5747",
+  "prompt_hash": "sha256:e824610bea5c51872e0c3404ea985647da2d7e7fd4cba74ece5f9fc3cf97e4c3",
+  "image_name": "certified_e55f4e95-65d4-46b0-88b1-26fd00f9dac3.png",
+  "metadata": {
+    "generation_backend": "synthetic",
+    "source": "generate",
+    "watermark_delta": 25.0,
+    "watermark_redundancy": 3,
+    "embed_row": 3,
+    "embed_col": 4,
+    "wm_version": "1.0"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo9nDesbGsbfTK72x7O0P\n/5/80G2/v1iUJJYBiEuxxV1xeYN1GW0jaqo1QEruXSCSQ6dlxK34pW1UuCSDS7c6\nsW0lCokKgu3XDmSyu1MymeKPX99Wab50XtbI/X9YDOgr/ucU1oDSPKVjgK++0+3u\nzMfAD+FVyVcfMzKRsytJMkN3cTX3cZgN7StB3hvTw5rnENksiuZZ7jeD0qobUGeu\nnccYM5j+6tyLbl1LQzd1CmwW0GN0FJi/x0eLNtsF4ZBVUi5T/F3xyDoFXXcz6vnn\nXlXoGYPVV3xR0mRezwHjG4R5RHD4IDIQiZ4ZxNxdbEQPu0UgfPMv7I2hKM1tji4g\nUwIDAQAB\n-----END PUBLIC KEY-----\n",
+  "signature": "RdHz7RT4SpBIUSzvw7gDsB/i6josqQou32F3oyi4DSBhhni/i2LZDQdQh34gvLWxRyEsJ8Gyrrbo1hE6CzjIAgKOnFTTppEMhLvPxhttj23XAw2hxKJZRwCiRqqmgAk1qgtn0GLPO4iGF2X4uH3VWQhjuQEEZkgvIXtZXmguzgp9RvFlDxnaK+rCnRJrK1gnoG7GcZiMdNtsZsoy9GpkxQKFd48EF1ddL83BNDnB3taMl612LWwZ2QTXmQOsinvymqv//CRJwaI19/4Em4SnbeUCN5mO0zc6zPfZreLDazQQdODlRp6FKK1GrVDtkGDkMBvMMQxZNtcWWEFuZe+3GA=="
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} — ProvenanceAI{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:center;justify-content:center;min-height:80vh;padding:40px;">
+  <div style="text-align:center;max-width:420px;">
+    <div style="font-size:5rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:16px;">{{ code }}</div>
+    <h2 style="margin-bottom:10px;">{{ 'Not Found' if code == 404 else 'Something went wrong' }}</h2>
+    <p>{{ message }}</p>
+    <div class="flex gap-3 mt-4" style="justify-content:center;">
+      <a href="{{ url_for('views.dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+      <button class="btn btn-ghost" onclick="history.back()">Go Back</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

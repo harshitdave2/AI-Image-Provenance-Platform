@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Generate Image — ProvenanceAI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-text">
+    <h1>Generate & Certify</h1>
+    <p>Create an AI image from a prompt and instantly certify its provenance</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+
+    {# Left: Generate form #}
+    <div>
+      <div class="card card-padded">
+        <h3 style="margin-bottom:6px;">Describe Your Image</h3>
+        <p style="margin-bottom:20px;font-size:0.875rem;">Write a prompt and the system will generate, watermark, and certify it in one step.</p>
+
+        <form id="generate-form">
+          <div class="form-group">
+            <label class="form-label" for="prompt-input">Prompt</label>
+            <textarea class="form-input" id="prompt-input" name="prompt"
+                      placeholder="A futuristic city skyline at dusk, neon lights reflecting on rain-slicked streets, cinematic…"
+                      rows="4" required></textarea>
+          </div>
+
+          {# Backend indicator #}
+          <div class="card card-padded mb-4" style="padding:14px;background:var(--bg-elevated);">
+            <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Active Backend</div>
+            {% if openai_configured %}
+            <div class="flex items-center gap-2" style="color:var(--authentic);font-size:0.875rem;font-weight:600;">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              OpenAI DALL-E 3
+            </div>
+            {% elif replicate_configured %}
+            <div class="flex items-center gap-2" style="color:var(--authentic);font-size:0.875rem;font-weight:600;">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Replicate Stable Diffusion
+            </div>
+            {% else %}
+            <div class="flex items-center gap-2" style="color:var(--partial);font-size:0.875rem;font-weight:600;">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+              Synthetic Generator (no API key set)
+            </div>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">
+              Set <code>OPENAI_API_KEY</code> or <code>REPLICATE_API_TOKEN</code> in <code>.env</code> to enable real AI generation.
+            </p>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="generate-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            Generate & Certify
+          </button>
+        </form>
+      </div>
+    </div>
+
+    {# Right: Result + tips #}
+    <div>
+      <div id="generate-result" style="display:none;margin-bottom:20px;"></div>
+
+      <div class="card card-padded">
+        <h3 style="margin-bottom:14px;">Tips for better prompts</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:0.875rem;color:var(--text-secondary);">
+          <div class="flex gap-2 items-center">
+            <span style="color:var(--accent);font-weight:700;flex-shrink:0">→</span>
+            Be specific: include style, lighting, mood, and medium
+          </div>
+          <div class="flex gap-2 items-center">
+            <span style="color:var(--accent);font-weight:700;flex-shrink:0">→</span>
+            Add quality descriptors: <em>cinematic, photorealistic, 8K, detailed</em>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span style="color:var(--accent);font-weight:700;flex-shrink:0">→</span>
+            Specify art style: <em>oil painting, concept art, Unreal Engine</em>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span style="color:var(--accent);font-weight:700;flex-shrink:0">→</span>
+            The prompt is hashed (SHA-256) before storage — never stored raw
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="font-size:0.8125rem;color:var(--text-muted);">
+          <strong style="color:var(--text-secondary)">Note:</strong>
+          Generated images go through the same certification pipeline as uploads:
+          embed watermark → hash → sign manifest → store.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

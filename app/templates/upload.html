@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Upload & Certify — ProvenanceAI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-text">
+    <h1>Upload & Certify</h1>
+    <p>Embed a cryptographic watermark and create a signed provenance manifest</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+
+    {# Left: Upload form #}
+    <div>
+      <div class="card card-padded">
+        <h3 style="margin-bottom:20px;">Select Image</h3>
+
+        <form id="certify-form" enctype="multipart/form-data">
+          <div id="upload-zone" class="drop-zone" style="margin-bottom:20px;">
+            <input type="file" id="image-input" name="image"
+                   accept="image/png,image/jpeg,image/webp,image/bmp" required>
+            <div class="drop-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="drop-title">Drop image here or click to browse</div>
+            <div class="drop-subtitle">PNG, JPEG, WebP, BMP · Max 32 MB</div>
+          </div>
+
+          <div id="image-preview" style="display:none;text-align:center;margin-bottom:20px;"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="prompt-field">Generation Prompt (optional)</label>
+            <input class="form-input" type="text" id="prompt-field" name="prompt"
+                   placeholder="Describe the image or its origin…">
+            <div class="text-muted mt-2" style="font-size:0.8rem;">
+              The prompt is hashed (SHA-256) and stored — not the raw text.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="certify-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Certify Image
+          </button>
+        </form>
+      </div>
+    </div>
+
+    {# Right: Info + result #}
+    <div>
+      {# Result panel (hidden until submission) #}
+      <div id="certify-result" style="display:none;margin-bottom:20px;"></div>
+
+      {# Certification pipeline explanation #}
+      <div class="card card-padded">
+        <h3 style="margin-bottom:16px;">What happens when you certify?</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">Step 1</div>
+            <div class="timeline-label">UUID Generated</div>
+            <div class="timeline-detail">A unique v4 UUID is assigned to this image</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Step 2</div>
+            <div class="timeline-label">DCT Watermark Embedded</div>
+            <div class="timeline-detail">UUID encoded into mid-frequency DCT coefficients (3× redundancy, majority voting)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Step 3</div>
+            <div class="timeline-label">Watermarked Image Hashed</div>
+            <div class="timeline-detail">SHA-256 of the final watermarked artifact — this is what the manifest certifies</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Step 4</div>
+            <div class="timeline-label">Manifest Created & Signed</div>
+            <div class="timeline-detail">RSA-2048 PSS signature over the full manifest including hash and UUID</div>
+          </div>
+          <div class="timeline-item" style="padding-bottom:0">
+            <div class="timeline-time">Step 5</div>
+            <div class="timeline-label">Stored in Database</div>
+            <div class="timeline-detail">Manifest saved as a signed JSON file. Verifiable by anyone.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

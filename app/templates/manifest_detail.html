@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Manifest {{ uuid[:8] }}… — ProvenanceAI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-text">
+    <h1>Provenance Detail</h1>
+    <p>Signed manifest for image <span class="uuid-chip">{{ uuid }}</span></p>
+  </div>
+  <div class="flex gap-2">
+    {% if meta.certified_path %}
+    <a href="{{ url_for('certify.download', uuid_str=uuid) }}" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download Certified Image
+    </a>
+    {% endif %}
+    <a href="{{ url_for('views.verify_page') }}" class="btn btn-secondary">Verify Another</a>
+  </div>
+</div>
+
+<div class="page-body">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+
+    {# Left: Key details #}
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      {# Provenance summary card #}
+      <div class="card card-padded">
+        <h3 style="margin-bottom:18px;">Provenance Summary</h3>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">UUID</div>
+            <div class="flex items-center gap-2">
+              <code class="uuid-chip" style="font-size:0.85rem;">{{ uuid }}</code>
+              <button class="btn btn-ghost btn-sm" onclick="copyText('{{ uuid }}','UUID copied!')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Creator</div>
+            <div style="font-weight:600;color:var(--text-primary);">{{ manifest.creator or 'Unknown' }}</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Certified At</div>
+            <div style="font-size:0.9rem;">{{ manifest.timestamp or '—' }}</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Image Name</div>
+            <div style="font-size:0.9rem;">{{ manifest.image_name or '—' }}</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Source</div>
+            <span class="badge {{ 'badge-upload' if meta.source == 'upload' else 'badge-generate' }}">
+              {{ meta.source | capitalize if meta.source else 'Unknown' }}
+            </span>
+          </div>
+
+          <div>
+            <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Schema Version</div>
+            <div>{{ manifest.version or '—' }}</div>
+          </div>
+        </div>
+      </div>
+
+      {# Hashes card #}
+      <div class="card card-padded">
+        <h3 style="margin-bottom:14px;">Cryptographic Fingerprints</h3>
+
+        <div style="margin-bottom:14px;">
+          <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Image Hash (SHA-256)</div>
+          <div class="hash-display">
+            {{ manifest.image_hash or 'N/A' }}
+          </div>
+          <div class="text-xs text-muted mt-2">This is the hash of the watermarked artifact — any pixel change will produce a different hash.</div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Prompt Hash (SHA-256)</div>
+          <div class="hash-display">
+            {{ manifest.prompt_hash or '(no prompt provided)' }}
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">RSA Signature (Base64, first 80 chars)</div>
+          <div class="hash-display">
+            {{ (manifest.signature or '')[:80] }}{% if manifest.signature and manifest.signature|length > 80 %}…{% endif %}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    {# Right: Metadata + raw JSON #}
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      {# Embedded metadata #}
+      <div class="card card-padded">
+        <h3 style="margin-bottom:14px;">Embedded Metadata</h3>
+        {% set meta_fields = manifest.get('metadata', {}) %}
+        {% if meta_fields %}
+        <table class="data-table">
+          <tbody>
+            {% for key, value in meta_fields.items() %}
+            <tr>
+              <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-accent)">{{ key }}</td>
+              <td style="color:var(--text-primary)">{{ value }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No additional metadata stored.</p>
+        {% endif %}
+      </div>
+
+      {# Provenance Timeline #}
+      <div class="card card-padded">
+        <h3 style="margin-bottom:18px;">Provenance Timeline</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">{{ manifest.timestamp[:10] if manifest.timestamp else '' }}</div>
+            <div class="timeline-label">Image Certified</div>
+            <div class="timeline-detail">
+              Created by {{ manifest.creator or 'unknown' }} via {{ meta.source or 'unknown' }}
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Instant</div>
+            <div class="timeline-label">Watermark Embedded</div>
+            <div class="timeline-detail">
+              DCT mid-frequency embedding · delta={{ manifest.get('metadata',{}).get('watermark_delta','25.0') }} · 3× redundancy
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Instant</div>
+            <div class="timeline-label">Manifest Signed</div>
+            <div class="timeline-detail">RSA-2048 PSS signature over all fields</div>
+          </div>
+          <div class="timeline-item" style="padding-bottom:0">
+            <div class="timeline-time">Instant</div>
+            <div class="timeline-label">Stored in Database</div>
+            <div class="timeline-detail">Manifest saved as immutable signed JSON</div>
+          </div>
+        </div>
+      </div>
+
+      {# Raw manifest JSON accordion #}
+      <div class="card">
+        <div class="accordion-item">
+          <div class="accordion-trigger" style="padding:16px 20px;">
+            Raw Manifest JSON
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="accordion-body" style="padding:0 20px 20px;">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-muted">Signed JSON — copy for independent verification</span>
+              <button class="btn btn-ghost btn-sm"
+                      onclick="copyText(document.getElementById('raw-json').textContent,'Manifest JSON copied!')">
+                Copy
+              </button>
+            </div>
+            <div class="json-block" id="raw-json">{{ manifest | tojson(indent=2) }}</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{
+  "uuid": "d2082964-e1c8-41e2-8553-f26824367f4a",
+  "version": "1.0",
+  "creator": "test_direct_pipeline_v1",
+  "timestamp": "2026-05-28T06:57:23.229705+00:00",
+  "image_hash": "sha256:a62fc8d18ecbbf0337a5c4a9e77856f41493e628bd5fd4e107fdcf3cd7af9a9b",
+  "prompt_hash": "sha256:8439bbfb749ed462e5f4aa3c18b5d6bb995890ee160484db9dd723018ea8787b",
+  "image_name": "p2_certified.png",
+  "metadata": {
+    "test_script": "test_direct_pipeline.py",
+    "phase": 2,
+    "watermark_delta": 25.0,
+    "watermark_redundancy": 3,
+    "embed_row": 3,
+    "embed_col": 4,
+    "wm_version": "1.0"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo9nDesbGsbfTK72x7O0P\n/5/80G2/v1iUJJYBiEuxxV1xeYN1GW0jaqo1QEruXSCSQ6dlxK34pW1UuCSDS7c6\nsW0lCokKgu3XDmSyu1MymeKPX99Wab50XtbI/X9YDOgr/ucU1oDSPKVjgK++0+3u\nzMfAD+FVyVcfMzKRsytJMkN3cTX3cZgN7StB3hvTw5rnENksiuZZ7jeD0qobUGeu\nnccYM5j+6tyLbl1LQzd1CmwW0GN0FJi/x0eLNtsF4ZBVUi5T/F3xyDoFXXcz6vnn\nXlXoGYPVV3xR0mRezwHjG4R5RHD4IDIQiZ4ZxNxdbEQPu0UgfPMv7I2hKM1tji4g\nUwIDAQAB\n-----END PUBLIC KEY-----\n",
+  "signature": "WEsU9P8MEZmtQgwF6E5f8+lCusRlc4ML426eVfS+c+851N/T+HP+ZgSEvCxPjYSSFxMX0F+Db7xqHgm8Er0g2Fk/KD9aGG9UMkgKxh3f9vOyOGOlisQnbGkq5i9kN6k7bq8GuGwFHujlvcVvZW6S4frWnvKNt/F0ZIqxiFFUMDZLH2PAbwnTQppHz8BBwzACXC3IKt1d5aaVX/UzNWnjrrdBq9V11mufISe4ly8pT4/+oeh07S47K9wDWVAHADZe6vT2SrMcvTov0qdfd4dI7JhcCFBegIue9PGfCA2tE0UgVsVWTgS2ST5Ezt1SgQcP0hW47wYzFL8oedYr3/V1MQ=="
+}

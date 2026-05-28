@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Verify Provenance — ProvenanceAI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-text">
+    <h1>Verify Provenance</h1>
+    <p>Upload any image — we extract the watermark, verify the signature, and classify authenticity</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+
+    {# Left: Upload form #}
+    <div>
+      <div class="card card-padded">
+        <h3 style="margin-bottom:20px;">Select Image to Verify</h3>
+        <p style="margin-bottom:20px;font-size:0.875rem;">
+          You can verify the original certified PNG, a JPEG social-media copy, a screenshot, or any derivative.
+        </p>
+
+        <form id="verify-form" enctype="multipart/form-data">
+          <div id="verify-zone" class="drop-zone" style="margin-bottom:20px;">
+            <input type="file" id="verify-input" name="image"
+                   accept="image/png,image/jpeg,image/webp,image/bmp" required>
+            <div class="drop-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="drop-title">Drop image here or click to browse</div>
+            <div class="drop-subtitle">Accepts any image format · No size limit</div>
+          </div>
+
+          <div id="verify-preview" style="display:none;text-align:center;margin-bottom:20px;"></div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="verify-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Verify Provenance
+          </button>
+        </form>
+      </div>
+
+      {# Status legend #}
+      <div class="card card-padded mt-4">
+        <h3 style="margin-bottom:14px;">Status Definitions</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="flex gap-2 items-center">
+            <span class="badge badge-authentic">AUTHENTIC</span>
+            <span class="text-sm text-muted">Watermark ✓ · Signature ✓ · Hash match ✓</span>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span class="badge badge-partial">PARTIALLY MODIFIED</span>
+            <span class="text-sm text-muted">Identity confirmed, image modified (JPEG, crop, etc.)</span>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span class="badge badge-tampered">TAMPERED</span>
+            <span class="text-sm text-muted">Cryptographic verification failed</span>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span class="badge badge-none">NO WATERMARK</span>
+            <span class="text-sm text-muted">Image was never certified or watermark destroyed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# Right: Result panel #}
+    <div>
+      <div id="verify-result" style="display:none;"></div>
+
+      <div class="card card-padded" id="verify-placeholder">
+        <div class="empty-state" style="padding:40px 0;">
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <h3>Verification Result</h3>
+          <p>Upload an image to see its provenance analysis here.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Hide placeholder when results appear
+  const observer = new MutationObserver(() => {
+    const result = document.getElementById("verify-result");
+    const placeholder = document.getElementById("verify-placeholder");
+    if (result && result.style.display !== "none" && result.innerHTML) {
+      if (placeholder) placeholder.style.display = "none";
+    }
+  });
+  const result = document.getElementById("verify-result");
+  if (result) observer.observe(result, { attributes: true, childList: true });
+</script>
+{% endblock %}

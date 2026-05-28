@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Provenance History — ProvenanceAI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-text">
+    <h1>Provenance History</h1>
+    <p>All images you have certified, most recent first</p>
+  </div>
+  <div class="flex gap-2">
+    <a href="{{ url_for('views.upload_page') }}" class="btn btn-secondary">Upload</a>
+    <a href="{{ url_for('views.generate_page') }}" class="btn btn-primary">Generate</a>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="card">
+    <div class="card-header">
+      <h3>Certified Images</h3>
+      <span class="text-muted text-sm" id="entry-count">Loading…</span>
+    </div>
+
+    {# Client-rendered table — data loaded via API #}
+    <div id="history-loading" style="padding:48px;text-align:center;color:var(--text-muted);">
+      <div class="spinner" style="margin:0 auto 12px;border-color:rgba(255,255,255,0.15);border-top-color:var(--accent);"></div>
+      Loading history…
+    </div>
+
+    <div id="history-table-wrap" style="display:none;overflow-x:auto;">
+      <table class="data-table" id="history-table">
+        <thead>
+          <tr>
+            <th>Image Name</th>
+            <th>UUID</th>
+            <th>Source</th>
+            <th>Creator</th>
+            <th>Certified At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+
+    <div id="history-empty" style="display:none;">
+      <div class="empty-state">
+        <div class="empty-state-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="12 8 12 12 14 14"/>
+            <path d="M3.05 11a9 9 0 1 0 .5-4.5"/><polyline points="3 3 3 9 9 9"/>
+          </svg>
+        </div>
+        <h3>No history yet</h3>
+        <p>Start by certifying your first image.</p>
+        <div class="flex gap-3" style="justify-content:center;">
+          <a href="{{ url_for('views.upload_page') }}" class="btn btn-secondary">Upload Image</a>
+          <a href="{{ url_for('views.generate_page') }}" class="btn btn-primary">Generate Image</a>
+        </div>
+      </div>
+    </div>
+
+    {# Pagination #}
+    <div id="history-pagination" style="display:none;padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const PER_PAGE = 20;
+let currentPage = 1;
+
+async function loadHistory(page = 1) {
+  try {
+    const resp = await fetch(`/api/history?page=${page}&limit=${PER_PAGE}`);
+    const data = await resp.json();
+    renderHistory(data, page);
+  } catch (err) {
+    document.getElementById("history-loading").innerHTML =
+      `<div style="color:var(--tampered)">Failed to load history. Please refresh.</div>`;
+  }
+}
+
+function renderHistory(data, page) {
+  document.getElementById("history-loading").style.display = "none";
+
+  const entries = data.entries || [];
+  document.getElementById("entry-count").textContent = `${data.total} total`;
+
+  if (!entries.length) {
+    document.getElementById("history-empty").style.display = "block";
+    return;
+  }
+
+  const tbody = document.getElementById("history-body");
+  tbody.innerHTML = entries.map(entry => `
+    <tr>
+      <td style="color:var(--text-primary);font-weight:500;max-width:180px;" class="truncate">
+        ${entry.image_name || '(unnamed)'}
+      </td>
+      <td>
+        <span class="uuid-chip" title="${entry.uuid}" onclick="copyText('${entry.uuid}','UUID copied!')" style="cursor:pointer;">
+          ${entry.uuid.slice(0,8)}…
+        </span>
+      </td>
+      <td>
+        <span class="badge ${entry.source === 'upload' ? 'badge-upload' : 'badge-generate'}">
+          ${entry.source ? entry.source.charAt(0).toUpperCase() + entry.source.slice(1) : '—'}
+        </span>
+      </td>
+      <td>${entry.creator || '—'}</td>
+      <td style="font-size:0.8rem;">${entry.created_at ? entry.created_at.slice(0,19).replace('T',' ') : '—'}</td>
+      <td>
+        <div class="flex gap-2">
+          <a href="/manifest/${entry.uuid}" class="btn btn-ghost btn-sm">Detail</a>
+          <a href="/api/download/${entry.uuid}" class="btn btn-secondary btn-sm" title="Download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+
+  document.getElementById("history-table-wrap").style.display = "block";
+
+  // Pagination
+  const pages = data.pages || 1;
+  const pag = document.getElementById("history-pagination");
+  pag.style.display = pages > 1 ? "flex" : "none";
+  if (pages > 1) {
+    pag.innerHTML = `
+      <button class="btn btn-ghost btn-sm" onclick="loadHistory(${page-1})" ${page <= 1 ? 'disabled' : ''}>← Prev</button>
+      <span class="text-muted text-sm">Page ${page} of ${pages}</span>
+      <button class="btn btn-ghost btn-sm" onclick="loadHistory(${page+1})" ${page >= pages ? 'disabled' : ''}>Next →</button>
+    `;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => loadHistory(1));
+</script>
+{% endblock %}
